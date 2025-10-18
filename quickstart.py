@@ -1,3 +1,12 @@
+# welcome.py
+import torch
+
+print(torch.__version__)
+print("CUDA available:", torch.cuda.is_available())
+
+x = torch.rand(5, 3)
+print(x)
+
 # quickstart.py
 import torch
 from torch import nn
@@ -35,7 +44,7 @@ for X, y in test_dataloader:
     print(f"Shape of y: {y.shape} {y.dtype}")
     break
 
-device = torch.accelerator.current_accelerator().type if torch.accelerator.is_available() else "cpu"
+device = "cuda" if torch.cuda.is_available() else "cpu"
 print(f"Using {device} device")
 
 # Define model
